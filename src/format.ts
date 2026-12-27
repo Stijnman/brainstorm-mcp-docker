@@ -1,11 +1,14 @@
 import { DebateResult, RoundResponse } from "./types.js";
 
+// Provider diagnostics are not report content and may contain private values.
+const RESPONSE_ERROR = "> **ERROR:** Response unavailable.\n";
+
 export function formatRoundResponses(responses: RoundResponse[]): string {
   const lines: string[] = [];
   for (const resp of responses) {
     lines.push(`### ${resp.modelId}\n`);
     if (resp.error) {
-      lines.push(`> **ERROR:** ${resp.error}\n`);
+      lines.push(RESPONSE_ERROR);
     } else {
       lines.push(`${resp.content}\n`);
     }
@@ -47,7 +50,7 @@ export function formatResult(result: DebateResult): string {
     for (const resp of result.rounds[r]) {
       lines.push(`### ${resp.modelId}\n`);
       if (resp.error) {
-        lines.push(`> **ERROR:** ${resp.error}\n`);
+        lines.push(RESPONSE_ERROR);
       } else {
         lines.push(`${resp.content}\n`);
       }
